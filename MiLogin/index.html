@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login StudyBest</title>
+    <link rel="icon" href="imagen/logo 1.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.4/build/css/intlTelInput.css">
+    
+</head>
+<body>
+    <div class="main-container">
+        <div class="login-side">
+            <div class="content">
+                <div class="logo">
+                  <div class="rect"></div>
+                    <div class="text"><strong>LOGIN STUDYBEST</strong><br><span>TU LOGIN ESTA  AQUÍ</span></div>
+                </div>
+
+                <div id="login-section">
+                    <h1>Bienvenidos</h1>
+                    <p class="subtitle">Gracias por , iniciar sesión en tu cuenta:</p>
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <label>Correo Electrónico</label>
+                            <input type="email" placeholder="tu-nombre@ejemplo.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Contraseña</label>
+                            <input type="password" placeholder="************" required>
+                        </div>
+                        <div class="options">
+                            <label><input type="checkbox"> Recuérdame</label>
+                          <a href="#" onclick="irARecuperar()">¿Olvidaste tu contraseña?</a>
+                        </div>
+                         <div class="input-group">
+                            <label>Numero de celular</label>
+                            <input type="tel" id="telefono" class="input">
+                            
+                            </div>
+                        <div class="buttons">
+                            <button type="submit" class="btn-login">ENTRAR</button>
+                            <button type="button" class="btn-signup" onclick="irARegistro()">REGISTRARSE</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="register-section" style="display: none;">
+                    <h1>crear cuenta</h1>
+                    <p class="subtitle">Únete a nosotros completando tus datos:</p>
+                    <form id="registerForm">
+                        <div class="input-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" placeholder="Escribe tu nombre" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Correo Electrónico</label>
+                            <input type="email" placeholder="tu-email@ejemplo.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Contraseña</label>
+                            <input type="password" placeholder="Crea una clave" required>
+                        </div>
+                        <div class="buttons">
+                            <button type="submit" class="btn-login">REGISTRAR</button>
+                            <button type="button" class="btn-signup" onclick="irALogin()">VOLVER</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- NUEVA SECCION RECUPERAR CONTRASEÑA -->
+                    <div id="recover-section" style="display: none;">
+                        <h1>recuperar contraseña</h1>
+                        <p class="subtitle">Ingresa tu correo para recuperar tu cuenta:</p>
+
+                        <form id="recoverForm">
+                            <div class="input-group">
+                                <label>Correo Electrónico</label>
+                                <input type="email" placeholder="tu-email@ejemplo.com" required>
+                            </div>
+
+                        <div class="buttons">
+                            <button type="submit" class="btn-login">ENVIAR</button>
+                            <button type="button" class="btn-signup" onclick="irALogin()">VOLVER</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="image-side">
+            <div class="overlay-text">
+                <strong>THE LOGIN STUDYBEST</strong><br>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+      <!-- LIBRERIA TELEFONO -->
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.4/build/js/intlTelInput.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.4/build/js/utils.js"></script>
+
+    <script>
+        const input = document.querySelector("#telefono");
+
+        window.intlTelInput(input, {
+            initialCountry: "co",
+            separateDialCode: true,
+            preferredCountries: ["co", "mx", "us", "es"]
+        });
+
+         function irARegistro() {
+            document.getElementById("login-section").style.display = "none";
+            document.getElementById("register-section").style.display = "block";
+            document.getElementById("recover-section").style.display = "none";
+        }
+
+        function irALogin() {
+            document.getElementById("login-section").style.display = "block";
+            document.getElementById("register-section").style.display = "none";
+            document.getElementById("recover-section").style.display = "none";
+        }
+
+        function irARecuperar() {
+            document.getElementById("login-section").style.display = "none";
+            document.getElementById("register-section").style.display = "none";
+            document.getElementById("recover-section").style.display = "block";
+        }
+    </script>
+</body>
+</html>
